@@ -1,0 +1,37 @@
+import type { Locale } from "@/i18n/config";
+
+/**
+ * Central place for contact info and external links.
+ * Update DELIVERY_URL / RESERVAS_URL when the real endpoints are ready.
+ */
+export const site = {
+  phoneDisplay: "(79) 99600-7289",
+  phoneE164: "+5579996007289",
+  whatsapp: "5579996007289",
+  email: "prainha@prainhabar.com",
+  address: "Estr. Matapoã, 2288 — Mosqueiro (Parque Santo Antonio), Aracaju · SE",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Mosqueiro+Aracaju",
+  mapsEmbed:
+    "https://www.google.com/maps?q=Prainha+Bar+Mosqueiro+Aracaju&output=embed",
+  reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Aracaju",
+  instagram: "https://www.instagram.com/prainha.se/",
+  facebook: "https://www.facebook.com/prainha.se",
+  deliveryUrl: "https://www.prainhabar.com/delivery",
+  aquaArenaUrl: "https://www.prainhabar.com/",
+  // Página pública de reserva do cliente (concilia) — escolhe área/data/hora/pessoas.
+  reservationUrl:
+    "https://app.prainhabar.com/reservar/023c8170d59b84fff285540e88584fbf5d00db5606fd1e65deda36fb1df54ac6",
+  // Tabuara (caso vire site multi-filial): /reservar/6dd10ed01259fc44d1e0c67d1d29bf986ccb22e8a527d0419cc6a4c35a6e534e
+} as const;
+
+export function whatsappLink(message: string) {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+const pages = ["", "cardapio", "aquaarena", "reservas", "contato"] as const;
+export type PageSlug = (typeof pages)[number];
+
+export function path(lang: Locale, slug: PageSlug = "") {
+  return slug ? `/${lang}/${slug}` : `/${lang}`;
+}
