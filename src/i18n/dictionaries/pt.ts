@@ -133,6 +133,11 @@ const pt = {
         "Como ficamos na foz do rio, em alguns horários a maré pode afetar partes do parque. Antes de vir especialmente para o AquaArena, confirme a previsão da maré com a gente pelo WhatsApp — assim você garante o dia perfeito.",
     },
   },
+  landmark: {
+    kicker: "Símbolo da Prainha",
+    title: "Grauçá, o caranguejo gigante",
+    text: "Saiu da rodovia e veio morar onde é o lugar dele — à beira do rio. Hoje é o cartão-postal que recebe quem chega.",
+  },
   gallery: {
     kicker: "Galeria",
     title: "Um dia na Prainha",

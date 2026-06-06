@@ -181,6 +181,39 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* ---------- GRAUÇÁ (vídeo cinematográfico) ---------- */}
+      <section className="relative overflow-hidden bg-night">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/videos/grauca-poster.jpg"
+          className="h-[60vh] min-h-[420px] w-full object-cover sm:h-[80vh]"
+        >
+          <source src="/videos/grauca.mp4" type="video/mp4" />
+        </video>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night via-night/15 to-night/40" />
+        <div className="absolute inset-x-0 bottom-0">
+          <div className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16">
+            <Reveal>
+              <Kicker tone="amber">{t.landmark.kicker}</Kicker>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.02] tracking-tight text-shell sm:text-5xl">
+                {t.landmark.title}
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-shell/85">
+                {t.landmark.text}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- AQUAARENA ---------- */}
       <section className="relative overflow-hidden">
         <PhotoSlot src="/fotos/aqua4.jpg" alt={l === "pt" ? "Parque AquaArena no rio" : "AquaArena park on the river"} sizes="100vw" className="absolute inset-0" />

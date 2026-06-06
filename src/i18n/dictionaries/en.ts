@@ -135,6 +135,11 @@ const en: Dictionary = {
         "As we sit at the river mouth, the tide can affect parts of the park at certain times. If you are coming especially for AquaArena, check the tide forecast with us on WhatsApp first — that way your day is guaranteed.",
     },
   },
+  landmark: {
+    kicker: "A Prainha icon",
+    title: "Grauçá, the giant crab",
+    text: "It left the highway and came to live where it belongs — by the river. Today it's the landmark that welcomes everyone who arrives.",
+  },
   gallery: {
     kicker: "Gallery",
     title: "A day at Prainha",
