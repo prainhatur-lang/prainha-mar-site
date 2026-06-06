@@ -343,6 +343,52 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* ---------- COMO FUNCIONA (3 passos) ---------- */}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <div className="mx-auto max-w-2xl text-center">
+            <Reveal>
+              <Kicker>{t.passos.kicker}</Kicker>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl tracking-tight text-ink sm:text-5xl">
+                {t.passos.title}
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-4 text-pretty text-lg leading-relaxed text-cocoa">
+                {t.passos.subtitle}
+              </p>
+            </Reveal>
+          </div>
+
+          <RevealGroup className="mx-auto mt-14 grid max-w-5xl gap-5 md:grid-cols-3">
+            {t.passos.items.map((s) => (
+              <RevealItem
+                key={s.n}
+                className="group relative overflow-hidden rounded-2xl border border-ink/8 bg-shell p-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-ember/30 hover:shadow-soft"
+              >
+                <span className="block font-display text-6xl leading-none text-ember/30 transition-colors duration-500 group-hover:text-ember/70">
+                  {s.n}
+                </span>
+                <h3 className="mt-5 font-display text-2xl tracking-tight text-ink">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+
+          <Reveal delay={1}>
+            <div className="mt-12 text-center">
+              <Button href={path(l, "reservas")} size="lg">
+                {t.common.reserve} <Arrow />
+              </Button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ---------- FINAL CTA ---------- */}
       <section className="grain relative overflow-hidden bg-ember text-shell">
         <div

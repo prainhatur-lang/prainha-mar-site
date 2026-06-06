@@ -133,6 +133,16 @@ const pt = {
         "Como ficamos na foz do rio, em alguns horários a maré pode afetar partes do parque. Antes de vir especialmente para o AquaArena, confirme a previsão da maré com a gente pelo WhatsApp — assim você garante o dia perfeito.",
     },
   },
+  passos: {
+    kicker: "Como funciona",
+    title: "Reservar é simples",
+    subtitle: "Em três passos você garante sua mesa pra ver o pôr do sol.",
+    items: [
+      { n: "1", title: "Escolha o dia", text: "Toque em Reservar, escolha a data, a área e quantas pessoas." },
+      { n: "2", title: "Garanta a mesa", text: "Confirme em segundos pelo WhatsApp — rápido e sem complicação." },
+      { n: "3", title: "Curta o pôr do sol", text: "Chegue, relaxe e aproveite a melhor vista de Sergipe. 🌅" },
+    ],
+  },
   landmark: {
     kicker: "Símbolo da Prainha",
     title: "Grauçá, o caranguejo gigante",

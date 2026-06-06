@@ -6,6 +6,8 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SunsetIntro } from "@/components/sunset-intro";
+import { FloatingReserve } from "@/components/floating-reserve";
+import { path } from "@/lib/site";
 
 const display = DM_Serif_Display({
   subsets: ["latin"],
@@ -65,6 +67,7 @@ export default async function LangLayout({
         <SiteNav lang={lang as Locale} dict={dict} />
         <main>{children}</main>
         <SiteFooter lang={lang as Locale} dict={dict} />
+        <FloatingReserve href={path(lang as Locale, "reservas")} label={dict.nav.reserve} />
       </body>
     </html>
   );

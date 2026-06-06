@@ -135,6 +135,16 @@ const en: Dictionary = {
         "As we sit at the river mouth, the tide can affect parts of the park at certain times. If you are coming especially for AquaArena, check the tide forecast with us on WhatsApp first — that way your day is guaranteed.",
     },
   },
+  passos: {
+    kicker: "How it works",
+    title: "Booking is simple",
+    subtitle: "In three steps you secure your table for the sunset.",
+    items: [
+      { n: "1", title: "Pick the day", text: "Tap Reserve, choose the date, the area and how many people." },
+      { n: "2", title: "Secure the table", text: "Confirm in seconds via WhatsApp — quick and easy." },
+      { n: "3", title: "Enjoy the sunset", text: "Arrive, relax and enjoy the best view in Sergipe. 🌅" },
+    ],
+  },
   landmark: {
     kicker: "A Prainha icon",
     title: "Grauçá, the giant crab",
