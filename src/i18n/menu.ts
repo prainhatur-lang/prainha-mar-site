@@ -207,12 +207,12 @@ const COPY: Record<Locale, { intro: string; note: string }> = {
   pt: {
     intro:
       "Frutos do mar fresquinhos, moquecas, carnes na parrilla e drinks autorais — tudo com a vista do rio Vaza Barris.",
-    note: "Seleção do nosso cardápio. Pratos e valores podem variar — confirme os preços no local.",
+    note: "Esta é uma seleção do nosso cardápio. Veja todos os pratos e os preços atualizados no nosso cardápio online.",
   },
   en: {
     intro:
       "Fresh seafood, moquecas, grilled meats and signature drinks — all with a view of the Vaza Barris river.",
-    note: "A selection from our menu. Dishes and prices may vary — please confirm prices at the venue.",
+    note: "This is a selection from our menu. See all dishes and up-to-date prices on our online menu.",
   },
 };
 

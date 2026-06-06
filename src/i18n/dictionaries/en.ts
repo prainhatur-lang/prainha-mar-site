@@ -20,6 +20,7 @@ const en: Dictionary = {
   common: {
     reserve: "Book a table",
     delivery: "Order delivery",
+    menuOnline: "Online menu",
     viewMenu: "View menu",
     seeMore: "Learn more",
     backHome: "Back to home",

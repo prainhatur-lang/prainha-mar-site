@@ -172,8 +172,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <Button href={path(l, "cardapio")}>
                   {t.common.viewMenu} <Arrow />
                 </Button>
-                <Button href={site.deliveryUrl} variant="outline">
-                  {t.common.delivery}
+                <Button href={site.menuOnlineUrl} target="_blank" rel="noopener" variant="outline">
+                  {t.common.menuOnline} <Arrow />
                 </Button>
               </div>
             </Reveal>

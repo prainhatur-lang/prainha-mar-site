@@ -22,8 +22,8 @@ export default async function MenuPage({ params }: PageProps<"/[lang]/cardapio">
   return (
     <>
       <PageHero kicker={t.nav.menu} title={t.gastronomy.title} subtitle={menu.intro}>
-        <Button href={site.deliveryUrl} variant="light" size="lg">
-          {t.common.delivery} <Arrow />
+        <Button href={site.menuOnlineUrl} target="_blank" rel="noopener" variant="light" size="lg">
+          {t.common.menuOnline} <Arrow />
         </Button>
       </PageHero>
 
@@ -76,8 +76,8 @@ export default async function MenuPage({ params }: PageProps<"/[lang]/cardapio">
               <Button href={path(l, "reservas")} size="lg">
                 {t.common.reserve} <Arrow />
               </Button>
-              <Button href={site.deliveryUrl} variant="outline" size="lg">
-                {t.common.delivery}
+              <Button href={site.menuOnlineUrl} target="_blank" rel="noopener" variant="outline" size="lg">
+                {t.common.menuOnline} <Arrow />
               </Button>
             </div>
           </Reveal>

@@ -17,7 +17,8 @@ export const site = {
   reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Aracaju",
   instagram: "https://www.instagram.com/prainha.se/",
   facebook: "https://www.facebook.com/prainha.se",
-  deliveryUrl: "https://www.prainhabar.com/delivery",
+  // Cardápio online oficial (Menudino) — sempre atualizado, com preços e pedido.
+  menuOnlineUrl: "https://prainha.menudino.com.br",
   aquaArenaUrl: "https://www.prainhabar.com/",
   // Página pública de reserva do cliente (concilia) — escolhe área/data/hora/pessoas.
   reservationUrl: "https://reservas.prainhabar.com",

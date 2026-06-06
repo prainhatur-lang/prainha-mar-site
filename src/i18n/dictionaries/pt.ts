@@ -18,6 +18,7 @@ const pt = {
   common: {
     reserve: "Reservar mesa",
     delivery: "Pedir delivery",
+    menuOnline: "Cardápio online",
     viewMenu: "Ver cardápio",
     seeMore: "Saiba mais",
     backHome: "Voltar ao início",
