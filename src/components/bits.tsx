@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 
 export function Kicker({
   children,
@@ -38,40 +39,63 @@ export function PhotoSlot({
   label,
   className = "",
   zoom = false,
+  src,
+  alt = "",
+  sizes = "(max-width: 768px) 100vw, 50vw",
+  priority = false,
   children,
 }: {
   tone?: keyof typeof tones;
   label?: string;
   className?: string;
   zoom?: boolean;
+  src?: string;
+  alt?: string;
+  sizes?: string;
+  priority?: boolean;
   children?: ReactNode;
 }) {
+  const zoomCls = zoom
+    ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+    : "";
   return (
     <div
       className={`grain group relative overflow-hidden ${
         zoom ? "transition-shadow duration-500 hover:shadow-soft" : ""
       } ${className}`}
     >
-      {/* gradient layer (zooms within the frame on hover) */}
-      <div
-        className={`absolute inset-0 ${
-          zoom ? "transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110" : ""
-        }`}
-        style={{ background: tones[tone] }}
-      />
-      <div
-        className="absolute inset-0 opacity-50 mix-blend-soft-light"
-        style={{
-          background:
-            "radial-gradient(120% 80% at 70% 20%, rgba(255,255,255,0.4), transparent 60%)",
-        }}
-      />
+      {src ? (
+        <>
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            className={`object-cover ${zoomCls}`}
+          />
+          {label && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-night/55 to-transparent" />
+          )}
+        </>
+      ) : (
+        <>
+          <div className={`absolute inset-0 ${zoomCls}`} style={{ background: tones[tone] }} />
+          <div
+            className="absolute inset-0 opacity-50 mix-blend-soft-light"
+            style={{
+              background:
+                "radial-gradient(120% 80% at 70% 20%, rgba(255,255,255,0.4), transparent 60%)",
+            }}
+          />
+        </>
+      )}
       {/* sheen sweep on hover */}
       {zoom && (
         <div className="pointer-events-none absolute inset-0 z-10 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full" />
       )}
       {label && (
-        <span className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 rounded-full bg-night/25 px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-shell/90 backdrop-blur-sm">
+        <span className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 rounded-full bg-night/30 px-3 py-1.5 text-[11px] font-medium uppercase tracking-widest text-shell/95 backdrop-blur-sm">
           <CameraIcon /> {label}
         </span>
       )}

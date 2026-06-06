@@ -138,7 +138,7 @@ const en: Dictionary = {
   gallery: {
     kicker: "Gallery",
     title: "A day at Prainha",
-    note: "Real photos of the space will be added here.",
+    note: "Real moments by the Vaza Barris river.",
   },
   visit: {
     kicker: "Visit Prainha",

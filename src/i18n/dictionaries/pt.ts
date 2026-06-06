@@ -136,7 +136,7 @@ const pt = {
   gallery: {
     kicker: "Galeria",
     title: "Um dia na Prainha",
-    note: "Fotos reais do espaço serão adicionadas aqui.",
+    note: "Momentos reais à beira do rio Vaza Barris.",
   },
   visit: {
     kicker: "Visite a Prainha",

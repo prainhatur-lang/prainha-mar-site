@@ -47,8 +47,10 @@ export default async function AquaArenaPage({ params }: PageProps<"/[lang]/aquaa
           <Reveal delay={1}>
             <PhotoSlot
               zoom
-              tone="river"
+              src="/fotos/aqua5.jpg"
+              alt={l === "pt" ? "Parque aquático AquaArena" : "AquaArena water park"}
               label={l === "pt" ? "Parque aquático" : "Water park"}
+              sizes="(max-width: 768px) 100vw, 45vw"
               className="aspect-[5/4] w-full rounded-[2rem] shadow-soft"
             />
           </Reveal>

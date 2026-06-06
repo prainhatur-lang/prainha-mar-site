@@ -72,12 +72,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <div className="relative">
               <PhotoSlot
                 zoom
-                tone="sunset"
+                src="/fotos/sign-sunset.jpg"
+                alt={l === "pt" ? "Placa Prainha ao pôr do sol no rio Vaza Barris" : "Prainha sign at sunset by the Vaza Barris river"}
                 label={l === "pt" ? "Pôr do sol no rio" : "Sunset over the river"}
+                sizes="(max-width: 768px) 100vw, 45vw"
                 className="aspect-[4/5] w-full rounded-[2rem] shadow-soft"
               />
               <PhotoSlot
-                tone="gold"
+                src="/fotos/goldenhour.jpg"
+                alt={l === "pt" ? "Hora dourada na Prainha" : "Golden hour at Prainha"}
+                sizes="160px"
                 className="absolute -bottom-8 -left-8 hidden h-40 w-40 rounded-3xl border-8 border-shell shadow-soft sm:block"
               />
             </div>
@@ -125,10 +129,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-[1fr_1.1fr] md:gap-16 md:px-8 md:py-32">
           <Reveal>
             <div className="grid grid-cols-2 gap-4">
-              <PhotoSlot zoom tone="ember" label={l === "pt" ? "Camarão" : "Shrimp"} className="aspect-square rounded-2xl" />
-              <PhotoSlot zoom tone="river" className="mt-10 aspect-square rounded-2xl" />
-              <PhotoSlot zoom tone="gold" className="-mt-6 aspect-square rounded-2xl" />
-              <PhotoSlot zoom tone="sunset" label="Drinks" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/food.jpg" alt={l === "pt" ? "Petiscos da Prainha" : "Prainha snacks"} label={l === "pt" ? "Petiscos" : "Snacks"} sizes="(max-width: 768px) 45vw, 22vw" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/ambiance.jpg" alt={l === "pt" ? "Mesa ao pôr do sol" : "Table at sunset"} sizes="(max-width: 768px) 45vw, 22vw" className="mt-10 aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/drink2.jpg" alt={l === "pt" ? "Drink ao pôr do sol" : "Drink at sunset"} sizes="(max-width: 768px) 45vw, 22vw" className="-mt-6 aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/drink.jpg" alt={l === "pt" ? "Drink de kiwi" : "Kiwi drink"} label="Drinks" sizes="(max-width: 768px) 45vw, 22vw" className="aspect-square rounded-2xl" />
             </div>
           </Reveal>
 
@@ -179,7 +183,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* ---------- AQUAARENA ---------- */}
       <section className="relative overflow-hidden">
-        <PhotoSlot tone="river" className="absolute inset-0" />
+        <PhotoSlot src="/fotos/aqua4.jpg" alt={l === "pt" ? "Parque AquaArena no rio" : "AquaArena park on the river"} sizes="100vw" className="absolute inset-0" />
         <div className="absolute inset-0 bg-night/55" />
         <div className="relative mx-auto max-w-7xl px-5 py-28 text-shell md:px-8 md:py-36">
           <div className="max-w-xl">
@@ -234,11 +238,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
           <Reveal delay={1}>
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
-              <PhotoSlot zoom tone="sunset" className="aspect-[3/4] rounded-2xl md:row-span-2 md:aspect-auto" label={l === "pt" ? "Vista" : "View"} />
-              <PhotoSlot zoom tone="ember" className="aspect-square rounded-2xl" />
-              <PhotoSlot zoom tone="gold" className="aspect-square rounded-2xl" />
-              <PhotoSlot zoom tone="river" className="aspect-square rounded-2xl md:col-span-2 md:aspect-auto" label={l === "pt" ? "Ambiente" : "Ambience"} />
-              <PhotoSlot zoom tone="sand" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/aqua1.jpg" alt="AquaArena" sizes="(max-width: 768px) 50vw, 25vw" className="aspect-[3/4] rounded-2xl md:row-span-2 md:aspect-auto" label={l === "pt" ? "Vista" : "View"} />
+              <PhotoSlot zoom src="/fotos/aqua2.jpg" alt="AquaArena" sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/aqua3.jpg" alt="AquaArena" sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/lifestyle.jpg" alt={l === "pt" ? "Ambiente da Prainha" : "Prainha ambience"} sizes="(max-width: 768px) 100vw, 50vw" className="aspect-square rounded-2xl md:col-span-2 md:aspect-auto" label={l === "pt" ? "Ambiente" : "Ambience"} />
+              <PhotoSlot zoom src="/fotos/sunset.jpg" alt={l === "pt" ? "Pôr do sol" : "Sunset"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
             </div>
           </Reveal>
         </div>
