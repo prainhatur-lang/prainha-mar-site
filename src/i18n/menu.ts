@@ -4,121 +4,234 @@ export type MenuItem = { name: string; desc: string; featured?: boolean };
 export type MenuCategory = { id: string; title: string; items: MenuItem[] };
 
 /**
- * Marketing menu — descriptions based on real, frequently-praised dishes.
- * Prices intentionally omitted; confirm current values at the venue.
- * Replace / extend with the official menu when available.
+ * Cardápio real do Prainha (nomes/categorias do cardápio oficial).
+ * Preços OMITIDOS de propósito — confirmar valores atuais no local.
+ * Nomes dos pratos mantidos em PT (autênticos) nos dois idiomas; descrições localizadas.
  */
-const menu: Record<Locale, { intro: string; note: string; categories: MenuCategory[] }> = {
+type Built = { intro: string; note: string; categories: MenuCategory[] };
+
+const ITEMS: Record<string, { name: string; featured?: boolean }[]> = {
+  petiscos: [
+    { name: "Catado de aratu", featured: true },
+    { name: "Catado de caranguejo" },
+    { name: "Bolinho de bacalhau" },
+    { name: "Caldinho de camarão" },
+    { name: "Pastel de camarão", featured: true },
+    { name: "Mix de mini pastéis" },
+    { name: "Vinagrete de polvo" },
+    { name: "Batata frita" },
+  ],
+  entradas: [
+    { name: "Camarão Paris", featured: true },
+    { name: "Camarão no Kokonattsu", featured: true },
+    { name: "Burrata especial" },
+    { name: "Ostra fresca de Santa Catarina" },
+    { name: "Delícia de pitu" },
+    { name: "Isca de robalo" },
+  ],
+  domar: [
+    { name: "Camarão ao molho do chef", featured: true },
+    { name: "Risoto de pitu", featured: true },
+    { name: "Peixe inteiro" },
+    { name: "Camarão tigre" },
+    { name: "Salmão grelhado" },
+    { name: "Robalo na cama de tomate" },
+    { name: "Fettuccine com frutos do mar" },
+    { name: "Salada de polvo" },
+  ],
+  moquecas: [
+    { name: "Moqueca de camarão", featured: true },
+    { name: "Moqueca de robalo" },
+    { name: "Moqueca de camarão e lagosta" },
+    { name: "Moqueca de lagosta" },
+    { name: "Moqueca de pitu" },
+  ],
+  parrilla: [
+    { name: "Picanha Angus", featured: true },
+    { name: "Lagosta na parrilla", featured: true },
+    { name: "Bife ancho" },
+    { name: "Maminha cara preta (1kg)" },
+    { name: "Robalo na parrilla" },
+    { name: "Carne do sol de filé" },
+    { name: "Filé Matapoã com purê leve" },
+    { name: "Hambúrguer Angus" },
+  ],
+  drinks: [
+    { name: "Prainha Sunset", featured: true },
+    { name: "Aperol Prainha", featured: true },
+    { name: "Caipirinhas" },
+    { name: "Prainha Mule" },
+    { name: "Prainha Pineapple" },
+    { name: "Moscow Mule" },
+    { name: "Negroni" },
+    { name: "Piña colada" },
+  ],
+  sobremesas: [
+    { name: "Petit gateau", featured: true },
+    { name: "Banana flambada com sorvete" },
+    { name: "Torta italiana" },
+    { name: "Suspiro de Aracaju" },
+    { name: "Folhado de morango" },
+    { name: "Mini pudim" },
+  ],
+};
+
+// Descrições por idioma, por item (chave = nome).
+const DESC: Record<Locale, Record<string, string>> = {
   pt: {
-    intro:
-      "Frutos do mar fresquinhos, pratos generosos para dividir e drinks que combinam com a hora dourada. Tudo com a vista do rio Vaza Barris.",
-    note: "Cardápio ilustrativo. Pratos e valores podem variar — confirme no local.",
-    categories: [
-      {
-        id: "entradas",
-        title: "Para começar",
-        items: [
-          { name: "Camarão crocante", desc: "Empanado na crocância perfeita, molho especial levemente picante.", featured: true },
-          { name: "Bolinho de peixe", desc: "Douradinhos por fora, macios por dentro, com molho da casa." },
-          { name: "Isca de peixe", desc: "Tiras de peixe fresco fritas, acompanhadas de limão e tártaro." },
-          { name: "Tábua de frios", desc: "Queijos, frios e acompanhamentos para abrir a tarde." },
-        ],
-      },
-      {
-        id: "principais",
-        title: "Do mar e do rio",
-        items: [
-          { name: "Moqueca da Prainha", desc: "Peixe e frutos do mar no leite de coco e dendê, com arroz e pirão.", featured: true },
-          { name: "Peixe grelhado", desc: "Filé de peixe fresco grelhado, arroz, legumes e farofa." },
-          { name: "Camarão ao alho e óleo", desc: "Camarões salteados no alho, servidos borbulhando." },
-          { name: "Filé ao molho", desc: "Filé macio em molho cremoso, farofa e legumes salteados." },
-        ],
-      },
-      {
-        id: "compartilhar",
-        title: "Para compartilhar",
-        items: [
-          { name: "Porção de frutos do mar", desc: "Seleção da casa para a mesa toda dividir." },
-          { name: "Batata rústica", desc: "Crocante por fora, com ervas e molho." },
-          { name: "Prato kids", desc: "Opção para os pequenos com acompanhamentos." },
-        ],
-      },
-      {
-        id: "drinks",
-        title: "Drinks & bebidas",
-        items: [
-          { name: "Caipirinhas", desc: "Clássica de limão e as frutas da estação.", featured: true },
-          { name: "Drinks autorais", desc: "Criações da casa para brindar o pôr do sol." },
-          { name: "Cerveja gelada", desc: "Sempre estupidamente gelada." },
-          { name: "Sucos & naturais", desc: "Frutas frescas e opções sem álcool." },
-        ],
-      },
-      {
-        id: "sobremesas",
-        title: "Sobremesas",
-        items: [
-          { name: "Queijada", desc: "Doce tradicional, cremoso na medida." },
-          { name: "Sobremesa do dia", desc: "Pergunte ao garçom a criação da casa." },
-        ],
-      },
-    ],
+    "Catado de aratu": "Aratu do mangue catado na hora — o petisco mais sergipano da casa.",
+    "Catado de caranguejo": "Carne de caranguejo soltinha, no capricho.",
+    "Bolinho de bacalhau": "Crocante por fora, macio e cremoso por dentro.",
+    "Caldinho de camarão": "Quentinho e encorpado, pra abrir o apetite.",
+    "Pastel de camarão": "Massa fininha e crocante, recheio generoso.",
+    "Mix de mini pastéis": "Uma seleção pra dividir na mesa.",
+    "Vinagrete de polvo": "Fresco, cítrico e leve.",
+    "Batata frita": "Porção crocante pra acompanhar.",
+    "Camarão Paris": "Especialidade da casa, cremoso e marcante.",
+    "Camarão no Kokonattsu": "Camarão servido no coco, doce e salgado na medida.",
+    "Burrata especial": "Burrata cremosa com toques da estação.",
+    "Ostra fresca de Santa Catarina": "Direto da maré, fresquíssima.",
+    "Delícia de pitu": "Pitu graúdo preparado com esmero.",
+    "Isca de robalo": "Iscas douradas de robalo fresco.",
+    "Camarão ao molho do chef": "Camarões no molho assinatura do chef.",
+    "Risoto de pitu": "Risoto cremoso com pitu — pedida de quem entende.",
+    "Peixe inteiro": "Peixe fresco grelhado, perfeito pra dividir.",
+    "Camarão tigre": "Camarões tigre grelhados, suculentos.",
+    "Salmão grelhado": "Salmão no ponto, com acompanhamento.",
+    "Robalo na cama de tomate": "Robalo sobre tomates confitados.",
+    "Fettuccine com frutos do mar": "Massa fresca com o melhor do mar.",
+    "Salada de polvo": "Polvo macio, refrescante e leve.",
+    "Moqueca de camarão": "No leite de coco e dendê, servida borbulhando (1 ou 2 pessoas).",
+    "Moqueca de robalo": "Robalo na moqueca tradicional (1 ou 2 pessoas).",
+    "Moqueca de camarão e lagosta": "O encontro perfeito do mar (1 ou 2 pessoas).",
+    "Moqueca de lagosta": "Lagosta na moqueca, pra celebrar (1 ou 2 pessoas).",
+    "Moqueca de pitu": "Pitu graúdo na moqueca da casa (1 ou 2 pessoas).",
+    "Picanha Angus": "Picanha Angus na brasa, no ponto que você pedir.",
+    "Lagosta na parrilla": "Lagosta grelhada na parrilla — pura indulgência.",
+    "Bife ancho": "Corte suculento e marcante.",
+    "Maminha cara preta (1kg)": "Maminha premium pra mesa toda.",
+    "Robalo na parrilla": "Robalo inteiro grelhado na brasa.",
+    "Carne do sol de filé": "Carne do sol de filé com os acompanhamentos da casa.",
+    "Filé Matapoã com purê leve": "Filé macio com purê aveludado.",
+    "Hambúrguer Angus": "Hambúrguer artesanal de Angus.",
+    "Prainha Sunset": "Nosso drink assinatura — feito pra brindar o pôr do sol.",
+    "Aperol Prainha": "Releitura da casa, cítrica e refrescante.",
+    Caipirinhas: "Clássica de limão e as frutas da estação.",
+    "Prainha Mule": "Versão da casa do mule, gelada e picantinha.",
+    "Prainha Pineapple": "Tropical, com abacaxi.",
+    "Moscow Mule": "Vodka, gengibre e limão na caneca gelada.",
+    Negroni: "Amargo equilibrado, clássico atemporal.",
+    "Piña colada": "Cremoso, com coco e abacaxi.",
+    "Petit gateau": "Bolo quente com centro derretido e sorvete.",
+    "Banana flambada com sorvete": "Banana flambada na hora com sorvete de creme.",
+    "Torta italiana": "Camadas cremosas e geladas.",
+    "Suspiro de Aracaju": "Doce típico, leve e açucarado.",
+    "Folhado de morango": "Massa folhada com morangos.",
+    "Mini pudim": "Pudim cremoso na medida certa.",
   },
   en: {
-    intro:
-      "Fresh seafood, generous plates to share and drinks made for the golden hour — all with a view of the Vaza Barris river.",
-    note: "Illustrative menu. Dishes and prices may vary — please confirm at the venue.",
-    categories: [
-      {
-        id: "entradas",
-        title: "To start",
-        items: [
-          { name: "Crispy shrimp", desc: "Breaded to the perfect crunch with a special, lightly spicy sauce.", featured: true },
-          { name: "Fish croquettes", desc: "Golden outside, soft inside, with house sauce." },
-          { name: "Fish strips", desc: "Fried fresh fish strips with lemon and tartar." },
-          { name: "Cheese & charcuterie board", desc: "Cheeses, cold cuts and sides to open the afternoon." },
-        ],
-      },
-      {
-        id: "principais",
-        title: "From the sea & the river",
-        items: [
-          { name: "Prainha moqueca", desc: "Fish and seafood in coconut milk and dendê, with rice and pirão.", featured: true },
-          { name: "Grilled fish", desc: "Fresh grilled fish filet, rice, vegetables and farofa." },
-          { name: "Garlic shrimp", desc: "Shrimp sautéed in garlic, served bubbling." },
-          { name: "Filet in sauce", desc: "Tender filet in a creamy sauce, farofa and sautéed vegetables." },
-        ],
-      },
-      {
-        id: "compartilhar",
-        title: "To share",
-        items: [
-          { name: "Seafood platter", desc: "The house selection for the whole table." },
-          { name: "Rustic fries", desc: "Crispy outside, with herbs and dip." },
-          { name: "Kids plate", desc: "An option for the little ones with sides." },
-        ],
-      },
-      {
-        id: "drinks",
-        title: "Drinks & beverages",
-        items: [
-          { name: "Caipirinhas", desc: "The classic lime and seasonal fruits.", featured: true },
-          { name: "Signature cocktails", desc: "House creations to toast the sunset." },
-          { name: "Ice-cold beer", desc: "Always ridiculously cold." },
-          { name: "Juices & non-alcoholic", desc: "Fresh fruit and alcohol-free options." },
-        ],
-      },
-      {
-        id: "sobremesas",
-        title: "Desserts",
-        items: [
-          { name: "Queijada", desc: "Traditional creamy custard tart." },
-          { name: "Dessert of the day", desc: "Ask your server about the house creation." },
-        ],
-      },
-    ],
+    "Catado de aratu": "Fresh mangrove aratu crab, hand-picked — the most Sergipe bite on the menu.",
+    "Catado de caranguejo": "Tender hand-picked crab meat.",
+    "Bolinho de bacalhau": "Crispy outside, soft and creamy inside cod fritters.",
+    "Caldinho de camarão": "A warm, rich shrimp broth to start.",
+    "Pastel de camarão": "Thin, crispy pastry with a generous shrimp filling.",
+    "Mix de mini pastéis": "A selection of mini pastéis to share.",
+    "Vinagrete de polvo": "Fresh, citrusy octopus vinaigrette.",
+    "Batata frita": "A crispy portion of fries.",
+    "Camarão Paris": "House specialty — creamy and bold.",
+    "Camarão no Kokonattsu": "Shrimp served in coconut, sweet and savory.",
+    "Burrata especial": "Creamy burrata with seasonal touches.",
+    "Ostra fresca de Santa Catarina": "Straight from the tide, ultra fresh.",
+    "Delícia de pitu": "Large river prawn, lovingly prepared.",
+    "Isca de robalo": "Golden strips of fresh sea bass.",
+    "Camarão ao molho do chef": "Shrimp in the chef's signature sauce.",
+    "Risoto de pitu": "Creamy risotto with river prawn — for connoisseurs.",
+    "Peixe inteiro": "Fresh grilled whole fish, perfect to share.",
+    "Camarão tigre": "Juicy grilled tiger shrimp.",
+    "Salmão grelhado": "Grilled salmon cooked to the point, with sides.",
+    "Robalo na cama de tomate": "Sea bass over confit tomatoes.",
+    "Fettuccine com frutos do mar": "Fresh pasta with the best of the sea.",
+    "Salada de polvo": "Tender octopus, fresh and light.",
+    "Moqueca de camarão": "In coconut milk and dendê, served bubbling (serves 1 or 2).",
+    "Moqueca de robalo": "Sea bass in the traditional moqueca (serves 1 or 2).",
+    "Moqueca de camarão e lagosta": "The perfect surf-and-surf (serves 1 or 2).",
+    "Moqueca de lagosta": "Lobster moqueca, for celebrating (serves 1 or 2).",
+    "Moqueca de pitu": "Large river prawn in the house moqueca (serves 1 or 2).",
+    "Picanha Angus": "Angus picanha over the coals, cooked your way.",
+    "Lagosta na parrilla": "Grilled lobster on the parrilla — pure indulgence.",
+    "Bife ancho": "A juicy, bold cut.",
+    "Maminha cara preta (1kg)": "Premium tri-tip for the whole table.",
+    "Robalo na parrilla": "Whole sea bass grilled over the coals.",
+    "Carne do sol de filé": "Sun-dried filet beef with house sides.",
+    "Filé Matapoã com purê leve": "Tender filet with velvety mash.",
+    "Hambúrguer Angus": "Handcrafted Angus burger.",
+    "Prainha Sunset": "Our signature drink — made to toast the sunset.",
+    "Aperol Prainha": "The house take, citrusy and refreshing.",
+    Caipirinhas: "The classic lime and seasonal fruits.",
+    "Prainha Mule": "House version of the mule, ice-cold and gingery.",
+    "Prainha Pineapple": "Tropical, with pineapple.",
+    "Moscow Mule": "Vodka, ginger and lime in a frosty mug.",
+    Negroni: "Balanced bitter, a timeless classic.",
+    "Piña colada": "Creamy, with coconut and pineapple.",
+    "Petit gateau": "Warm cake with a molten center and ice cream.",
+    "Banana flambada com sorvete": "Banana flambéed to order with vanilla ice cream.",
+    "Torta italiana": "Creamy, chilled layers.",
+    "Suspiro de Aracaju": "A light, sweet local classic.",
+    "Folhado de morango": "Puff pastry with strawberries.",
+    "Mini pudim": "Creamy flan, just the right size.",
   },
 };
 
+const CAT_TITLES: Record<Locale, Record<string, string>> = {
+  pt: {
+    petiscos: "Petiscos",
+    entradas: "Entradas",
+    domar: "Do mar",
+    moquecas: "Moquecas",
+    parrilla: "Carnes & Parrilla",
+    drinks: "Drinks autorais",
+    sobremesas: "Sobremesas",
+  },
+  en: {
+    petiscos: "Starters & bites",
+    entradas: "To begin",
+    domar: "From the sea",
+    moquecas: "Moquecas",
+    parrilla: "Meats & grill",
+    drinks: "Signature drinks",
+    sobremesas: "Desserts",
+  },
+};
+
+const COPY: Record<Locale, { intro: string; note: string }> = {
+  pt: {
+    intro:
+      "Frutos do mar fresquinhos, moquecas, carnes na parrilla e drinks autorais — tudo com a vista do rio Vaza Barris.",
+    note: "Seleção do nosso cardápio. Pratos e valores podem variar — confirme os preços no local.",
+  },
+  en: {
+    intro:
+      "Fresh seafood, moquecas, grilled meats and signature drinks — all with a view of the Vaza Barris river.",
+    note: "A selection from our menu. Dishes and prices may vary — please confirm prices at the venue.",
+  },
+};
+
+function build(lang: Locale): Built {
+  const order = ["petiscos", "entradas", "domar", "moquecas", "parrilla", "drinks", "sobremesas"] as const;
+  const categories: MenuCategory[] = order.map((id) => ({
+    id,
+    title: CAT_TITLES[lang][id],
+    items: ITEMS[id].map((it) => ({
+      name: it.name,
+      featured: it.featured,
+      desc: DESC[lang][it.name] ?? "",
+    })),
+  }));
+  return { ...COPY[lang], categories };
+}
+
+const menus: Record<Locale, Built> = { pt: build("pt"), en: build("en") };
+
 export function getMenu(lang: Locale) {
-  return menu[lang] ?? menu.pt;
+  return menus[lang] ?? menus.pt;
 }
