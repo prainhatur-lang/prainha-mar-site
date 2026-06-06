@@ -20,8 +20,7 @@ export const site = {
   deliveryUrl: "https://www.prainhabar.com/delivery",
   aquaArenaUrl: "https://www.prainhabar.com/",
   // Página pública de reserva do cliente (concilia) — escolhe área/data/hora/pessoas.
-  reservationUrl:
-    "https://app.prainhabar.com/reservar/023c8170d59b84fff285540e88584fbf5d00db5606fd1e65deda36fb1df54ac6",
+  reservationUrl: "https://reservas.prainhabar.com",
   // Tabuara (caso vire site multi-filial): /reservar/6dd10ed01259fc44d1e0c67d1d29bf986ccb22e8a527d0419cc6a4c35a6e534e
 } as const;
 
