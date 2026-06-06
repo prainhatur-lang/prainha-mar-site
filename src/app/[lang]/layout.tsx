@@ -5,6 +5,7 @@ import { i18n, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { SunsetIntro } from "@/components/sunset-intro";
 
 const display = DM_Serif_Display({
   subsets: ["latin"],
@@ -60,6 +61,7 @@ export default async function LangLayout({
   return (
     <html lang={lang} className={`${display.variable} ${hanken.variable}`}>
       <body>
+        <SunsetIntro />
         <SiteNav lang={lang as Locale} dict={dict} />
         <main>{children}</main>
         <SiteFooter lang={lang as Locale} dict={dict} />

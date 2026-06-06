@@ -109,3 +109,70 @@ body {
   background: var(--color-clay);
   border-radius: 999px;
 }
+
+/* ---------- Sunset intro (abertura: o sol desce e a tela escurece) ---------- */
+@keyframes intro-sun {
+  0% {
+    top: 12%;
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    top: 80%;
+    opacity: 0.65;
+    transform: translateX(-50%) scale(1.14);
+  }
+}
+@keyframes intro-veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.94;
+  }
+}
+@keyframes intro-word {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  30%,
+  64% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.intro-root {
+  animation: intro-out 0.9s ease 2.9s forwards;
+}
+.intro-sun {
+  top: 12%;
+  animation: intro-sun 3s cubic-bezier(0.5, 0, 0.75, 0.25) forwards;
+}
+.intro-veil {
+  animation: intro-veil 2.9s ease-in forwards;
+}
+.intro-word {
+  animation: intro-word 3.1s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-root {
+    display: none;
+  }
+}
