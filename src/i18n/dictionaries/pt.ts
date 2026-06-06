@@ -151,7 +151,7 @@ const pt = {
   gallery: {
     kicker: "Galeria",
     title: "Um dia na Prainha",
-    note: "Momentos reais à beira do rio Vaza Barris.",
+    note: "As fotos mais curtidas do nosso Instagram @prainha.se.",
   },
   visit: {
     kicker: "Visite a Prainha",

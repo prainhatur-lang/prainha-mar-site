@@ -153,7 +153,7 @@ const en: Dictionary = {
   gallery: {
     kicker: "Gallery",
     title: "A day at Prainha",
-    note: "Real moments by the Vaza Barris river.",
+    note: "The most-liked photos from our Instagram @prainha.se.",
   },
   visit: {
     kicker: "Visit Prainha",

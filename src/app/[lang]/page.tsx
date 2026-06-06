@@ -271,11 +271,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
           <Reveal delay={1}>
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
-              <PhotoSlot zoom src="/fotos/aqua1.jpg" alt="AquaArena" sizes="(max-width: 768px) 50vw, 25vw" className="aspect-[3/4] rounded-2xl md:row-span-2 md:aspect-auto" label={l === "pt" ? "Vista" : "View"} />
-              <PhotoSlot zoom src="/fotos/aqua2.jpg" alt="AquaArena" sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
-              <PhotoSlot zoom src="/fotos/aqua3.jpg" alt="AquaArena" sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
-              <PhotoSlot zoom src="/fotos/lifestyle.jpg" alt={l === "pt" ? "Ambiente da Prainha" : "Prainha ambience"} sizes="(max-width: 768px) 100vw, 50vw" className="aspect-square rounded-2xl md:col-span-2 md:aspect-auto" label={l === "pt" ? "Ambiente" : "Ambience"} />
-              <PhotoSlot zoom src="/fotos/sunset.jpg" alt={l === "pt" ? "Pôr do sol" : "Sunset"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/ig-loungers.jpg" alt={l === "pt" ? "Deck e espreguiçadeiras à beira do rio, com gente na água" : "Deck and loungers by the river"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-[3/4] rounded-2xl md:row-span-2 md:aspect-auto" label={l === "pt" ? "À beira do rio" : "Riverside"} />
+              <PhotoSlot zoom src="/fotos/ig-coracao.jpg" alt={l === "pt" ? "Coração de madeira na areia da Prainha" : "Wooden heart on the sand"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
+              <PhotoSlot zoom src="/fotos/ig-petisco.jpg" alt={l === "pt" ? "Petisco crocante da Prainha" : "Crispy snack at Prainha"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" label={l === "pt" ? "Da cozinha" : "From the kitchen"} />
+              <PhotoSlot zoom src="/fotos/ig-praia.jpg" alt={l === "pt" ? "Praia e parque aquático da Prainha" : "Prainha beach and water park"} sizes="(max-width: 768px) 100vw, 50vw" className="aspect-square rounded-2xl md:col-span-2 md:aspect-auto" label={l === "pt" ? "Pé na areia" : "Toes in the sand"} />
+              <PhotoSlot zoom src="/fotos/ig-letreiro.jpg" alt={l === "pt" ? "Letreiro PRAINHA na areia" : "PRAINHA sign on the sand"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
             </div>
           </Reveal>
         </div>
