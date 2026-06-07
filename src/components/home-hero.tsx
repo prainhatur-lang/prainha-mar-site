@@ -80,10 +80,14 @@ export function HomeHero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           }}
         />
         <div
-          className="absolute bottom-0 left-1/2 h-full w-[24vmin] -translate-x-1/2 opacity-70 blur-[2px]"
+          className="absolute bottom-0 left-1/2 h-full w-[40vmin] -translate-x-1/2 opacity-60 blur-[10px]"
           style={{
             background:
-              "linear-gradient(180deg, rgba(255,228,168,0.9) 0%, rgba(244,148,72,0.4) 40%, transparent 100%)",
+              "radial-gradient(60% 100% at 50% 0%, rgba(255,228,168,0.85) 0%, rgba(244,148,72,0.35) 38%, transparent 78%)",
+            maskImage:
+              "linear-gradient(90deg, transparent 0%, #000 28%, #000 72%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent 0%, #000 28%, #000 72%, transparent 100%)",
           }}
         />
       </motion.div>
