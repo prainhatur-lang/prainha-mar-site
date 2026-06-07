@@ -4,7 +4,7 @@ const en: Dictionary = {
   meta: {
     title: "Prainha Bar — The best sunset in Sergipe",
     description:
-      "On the banks of the Vaza Barris river in Mosqueiro, Prainha Bar brings together the most beautiful sunset in Sergipe, fresh seafood, signature drinks, live music and the AquaArena water park.",
+      "On the banks of the Vaza Barris river in Matapoã, Prainha Bar brings together the most beautiful sunset in Sergipe, fresh seafood, signature drinks, live music and the AquaArena water park.",
   },
   nav: {
     home: "Home",
@@ -25,12 +25,12 @@ const en: Dictionary = {
     seeMore: "Learn more",
     backHome: "Back to home",
     openDaily: "Open every day · 9am to 6pm",
-    address: "Estr. Matapoã, 2288 — Mosqueiro, Aracaju · SE",
+    address: "Estr. Matapoã, 2288 — Matapoã, Aracaju · SE",
     phone: "+55 (79) 99600-7289",
     email: "prainha@prainhabar.com",
   },
   hero: {
-    kicker: "Mosqueiro · Aracaju · Brazil",
+    kicker: "Matapoã · Aracaju · Brazil",
     title: "The best sunset in Sergipe",
     subtitle:
       "On the banks of the Vaza Barris river, the sky catches fire in orange and gold while the sea breeze rolls in. Fresh seafood, signature drinks and the view that made us famous.",
@@ -169,7 +169,7 @@ const en: Dictionary = {
       },
       {
         q: "Where is Prainha?",
-        a: "Estrada Matapoã, 2288 — Mosqueiro, Aracaju/SE, at the mouth of the Vaza Barris river. Just open it in Google Maps and it takes you to the door.",
+        a: "Estrada Matapoã, 2288 — Matapoã, Aracaju/SE, at the mouth of the Vaza Barris river. Just open it in Google Maps and it takes you to the door.",
       },
       {
         q: "How do I see the menu and prices?",

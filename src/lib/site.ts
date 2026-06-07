@@ -9,11 +9,11 @@ export const site = {
   phoneE164: "+5579996007289",
   whatsapp: "5579996007289",
   email: "prainha@prainhabar.com",
-  address: "Estr. Matapoã, 2288 — Mosqueiro (Parque Santo Antonio), Aracaju · SE",
+  address: "Estr. Matapoã, 2288 — Matapoã (Parque Santo Antonio), Aracaju · SE",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Mosqueiro+Aracaju",
+    "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Matapoa+Aracaju",
   mapsEmbed:
-    "https://www.google.com/maps?q=Prainha+Bar+Mosqueiro+Aracaju&output=embed",
+    "https://www.google.com/maps?q=Prainha+Bar+Matapoa+Aracaju&output=embed",
   reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Aracaju",
   instagram: "https://www.instagram.com/prainha.se/",
   facebook: "https://www.facebook.com/prainha.se",

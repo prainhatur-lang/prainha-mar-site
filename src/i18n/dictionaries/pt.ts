@@ -2,7 +2,7 @@ const pt = {
   meta: {
     title: "Prainha Bar — O melhor pôr do sol de Sergipe",
     description:
-      "À beira do rio Vaza Barris, em Mosqueiro, o Prainha Bar reúne o pôr do sol mais bonito de Sergipe, frutos do mar, drinks autorais, música ao vivo e o parque AquaArena.",
+      "À beira do rio Vaza Barris, em Matapoã, o Prainha Bar reúne o pôr do sol mais bonito de Sergipe, frutos do mar, drinks autorais, música ao vivo e o parque AquaArena.",
   },
   nav: {
     home: "Início",
@@ -23,12 +23,12 @@ const pt = {
     seeMore: "Saiba mais",
     backHome: "Voltar ao início",
     openDaily: "Aberto todos os dias · 9h às 18h",
-    address: "Estr. Matapoã, 2288 — Mosqueiro, Aracaju · SE",
+    address: "Estr. Matapoã, 2288 — Matapoã, Aracaju · SE",
     phone: "(79) 99600-7289",
     email: "prainha@prainhabar.com",
   },
   hero: {
-    kicker: "Mosqueiro · Aracaju · Sergipe",
+    kicker: "Matapoã · Aracaju · Sergipe",
     title: "O melhor pôr do sol de Sergipe",
     subtitle:
       "À beira do rio Vaza Barris, o céu pega fogo em laranja e dourado enquanto a brisa traz o cheiro do mar. Frutos do mar fresquinhos, drinks autorais e a paisagem que ficou famosa.",
@@ -167,7 +167,7 @@ const pt = {
       },
       {
         q: "Onde fica a Prainha?",
-        a: "Estrada Matapoã, 2288 — Mosqueiro, Aracaju/SE, na foz do rio Vaza Barris. É só abrir no Google Maps que ele te leva até a porta.",
+        a: "Estrada Matapoã, 2288 — Matapoã, Aracaju/SE, na foz do rio Vaza Barris. É só abrir no Google Maps que ele te leva até a porta.",
       },
       {
         q: "Como vejo o cardápio e os preços?",
