@@ -28,9 +28,17 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-8 md:py-20">
         <div>
-          <p className="font-display text-3xl tracking-tight">
-            Prainha<span className="text-amber">.</span>
-          </p>
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-sereia.png"
+              alt="Prainha"
+              className="h-11 w-auto [filter:brightness(0)_invert(1)]"
+            />
+            <p className="font-display text-3xl tracking-tight">
+              Prainha<span className="text-amber">.</span>
+            </p>
+          </div>
           <p className="mt-4 max-w-xs text-pretty text-shell/65">
             {dict.footer.tagline}
           </p>

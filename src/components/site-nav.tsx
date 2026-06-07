@@ -44,14 +44,23 @@ export function SiteNav({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       }`}
     >
       <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-        <Link
-          href={path(lang)}
-          className={`font-display text-2xl leading-none tracking-tight transition-colors ${
-            solid ? "text-ink" : "text-shell"
-          }`}
-        >
-          Prainha
-          <span className={solid ? "text-ember" : "text-amber"}>.</span>
+        <Link href={path(lang)} className="flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-sereia.png"
+            alt="Prainha — Matapuã/SE"
+            className={`h-9 w-auto transition-all duration-500 ${
+              solid ? "" : "[filter:brightness(0)_invert(1)]"
+            }`}
+          />
+          <span
+            className={`font-display text-2xl leading-none tracking-tight transition-colors ${
+              solid ? "text-ink" : "text-shell"
+            }`}
+          >
+            Prainha
+            <span className={solid ? "text-ember" : "text-amber"}>.</span>
+          </span>
         </Link>
 
         <ul
