@@ -39,15 +39,7 @@ export function SunsetIntro() {
             "linear-gradient(180deg,#1b2a4a 0%,#3f5a7a 18%,#9d7a4e 44%,#c98a3f 58%,#e7873a 74%,#df5a35 88%,#9c3f1f 100%)",
         }}
       />
-      {/* faixa do rio/horizonte (o sol "afunda" aqui) */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[28%]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(156,63,31,0) 0%, #7a3a2c 42%, #133236 100%)",
-        }}
-      />
-      {/* sol + brilho, descendo */}
+      {/* sol + brilho, descendo (ANTES do horizonte → afunda atrás dele) */}
       <div
         className="intro-sun absolute left-1/2 h-[34vmin] w-[34vmin] rounded-full"
         style={{
@@ -55,6 +47,14 @@ export function SunsetIntro() {
             "radial-gradient(circle, #fff6df 0%, #ffe3a6 40%, #f6b860 72%, #ef9a48 100%)",
           boxShadow:
             "0 0 130px 55px rgba(248,196,108,0.6), 0 0 240px 100px rgba(231,135,58,0.35)",
+        }}
+      />
+      {/* faixa do rio/horizonte (o sol afunda aqui e some) */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-[30%]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(156,63,31,0) 0%, #9c4a2a 18%, #7a3a2c 46%, #133236 100%)",
         }}
       />
       {/* véu que escurece a tela conforme o sol se põe */}

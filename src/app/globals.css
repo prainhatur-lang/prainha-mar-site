@@ -113,17 +113,24 @@ body {
 /* ---------- Sunset intro (abertura: o sol desce e a tela escurece) ---------- */
 @keyframes intro-sun {
   0% {
-    top: 12%;
+    top: 8%;
     opacity: 1;
     transform: translateX(-50%) scale(1);
   }
-  72% {
+  58% {
+    top: 54%;
     opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+  80% {
+    top: 70%;
+    opacity: 0.95;
+    transform: translateX(-50%) scale(1.12);
   }
   100% {
-    top: 80%;
-    opacity: 0.65;
-    transform: translateX(-50%) scale(1.14);
+    top: 98%;
+    opacity: 0;
+    transform: translateX(-50%) scale(1.22);
   }
 }
 @keyframes intro-veil {
@@ -161,8 +168,8 @@ body {
   animation: intro-out 0.9s ease 2.9s forwards;
 }
 .intro-sun {
-  top: 12%;
-  animation: intro-sun 3s cubic-bezier(0.5, 0, 0.75, 0.25) forwards;
+  top: 8%;
+  animation: intro-sun 2.7s cubic-bezier(0.45, 0, 0.7, 0.4) forwards;
 }
 .intro-veil {
   animation: intro-veil 2.9s ease-in forwards;
