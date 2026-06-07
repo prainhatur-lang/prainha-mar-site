@@ -190,7 +190,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           playsInline
           preload="metadata"
           poster="/videos/grauca-poster.jpg"
-          className="h-[60vh] min-h-[420px] w-full object-cover sm:h-[80vh]"
+          className="h-[60vh] min-h-[420px] w-full bg-night object-cover object-left-top sm:h-[80vh]"
         >
           <source src="/videos/grauca.mp4" type="video/mp4" />
         </video>
