@@ -16,87 +16,42 @@ export function HomeHero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
     offset: ["start start", "end start"],
   });
 
-  const skyY = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
-  const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "-22%"]);
-  const sunY = useTransform(scrollYProgress, [0, 1], ["0%", "-42%"]);
-  const sunScale = useTransform(scrollYProgress, [0, 1], [1, 1.18]);
-  const waterY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  // Parallax suave da foto real do pôr do sol ao rolar a página.
+  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.2]);
 
   return (
     <section
       ref={ref}
       className="grain relative flex min-h-[100svh] items-end overflow-hidden"
     >
-      {/* Parallax sunset layers */}
-      <motion.div style={{ y: skyY }} className="absolute inset-0 scale-110" aria-hidden>
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, #07191c 0%, #143a3d 26%, #5a6a4f 46%, #c98a3f 64%, #e7873a 76%, #df5a35 88%, #b3411c 100%)",
-          }}
-        />
-      </motion.div>
-
+      {/* Foto real do pôr do sol no rio Vaza-Barris (parallax suave) */}
       <motion.div
-        style={{ y: glowY }}
-        className="sun-glow absolute left-1/2 top-[52%] aspect-square w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ y: photoY, scale: photoScale }}
+        className="absolute inset-0"
         aria-hidden
       >
         <div
-          className="h-full w-full rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,236,184,0.95) 0%, rgba(248,196,108,0.7) 14%, rgba(231,135,58,0.35) 30%, rgba(223,90,53,0.08) 48%, transparent 62%)",
-          }}
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/por-do-sol.png')" }}
         />
       </motion.div>
 
-      <motion.div
-        style={{ y: sunY, scale: sunScale }}
-        className="absolute left-1/2 top-[58%] h-[26vmin] w-[26vmin] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        aria-hidden
-      >
-        <div
-          className="h-full w-full rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, #fff5dc 0%, #ffe3a6 38%, #f6b860 70%, #ef9a48 100%)",
-            boxShadow: "0 0 120px 30px rgba(248,196,108,0.55)",
-          }}
-        />
-      </motion.div>
-
-      <motion.div
-        style={{ y: waterY }}
-        className="absolute inset-x-0 bottom-0 h-[36%]"
-        aria-hidden
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(179,65,28,0) 0%, #9c4a2a 14%, #6f3f33 45%, #133236 100%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-1/2 h-full w-[40vmin] -translate-x-1/2 opacity-60 blur-[10px]"
-          style={{
-            background:
-              "radial-gradient(60% 100% at 50% 0%, rgba(255,228,168,0.85) 0%, rgba(244,148,72,0.35) 38%, transparent 78%)",
-            maskImage:
-              "linear-gradient(90deg, transparent 0%, #000 28%, #000 72%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(90deg, transparent 0%, #000 28%, #000 72%, transparent 100%)",
-          }}
-        />
-      </motion.div>
-
+      {/* Escurece o topo (header) e a base (headline + botões) p/ legibilidade */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(120% 90% at 50% 30%, transparent 40%, rgba(7,25,28,0.55) 100%)",
+            "linear-gradient(180deg, rgba(7,25,28,0.45) 0%, rgba(7,25,28,0.05) 24%, rgba(7,25,28,0) 46%, rgba(7,25,28,0.25) 66%, rgba(7,25,28,0.78) 100%)",
+        }}
+        aria-hidden
+      />
+      {/* Vinheta lateral suave */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 95% at 50% 32%, transparent 52%, rgba(7,25,28,0.5) 100%)",
         }}
         aria-hidden
       />
