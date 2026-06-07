@@ -48,6 +48,13 @@ export async function generateMetadata({
       type: "website",
       locale: lang === "pt" ? "pt_BR" : "en_US",
       siteName: "Prainha Bar",
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Prainha Bar — o pôr do sol de Sergipe" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: ["/og.jpg"],
     },
     icons: { icon: "/icon.svg" },
   };
