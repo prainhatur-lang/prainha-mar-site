@@ -146,6 +146,37 @@ const en: Dictionary = {
       { n: "3", title: "Enjoy the sunset", text: "Arrive, relax and enjoy the best view in Sergipe. 🌅" },
     ],
   },
+  faq: {
+    kicker: "Frequently asked",
+    title: "Everything you need to know",
+    subtitle: "The most common questions from first-time visitors.",
+    items: [
+      {
+        q: "Do I need to book a table?",
+        a: "It's not required, but the place fills up at sunset — booking guarantees your table with a view. You can reserve in seconds right here on the site.",
+      },
+      {
+        q: "What are the opening hours?",
+        a: "We're open every day, from 9am to 6pm. Tip: arrive around 4pm to enjoy the sunset without rushing.",
+      },
+      {
+        q: "Is there parking?",
+        a: "Yes! Free covered parking for guests, right at the entrance.",
+      },
+      {
+        q: "Is it a good place for kids?",
+        a: "Absolutely — it's a family spot by the river. The AquaArena water park is being prepared and reopens in July 2026.",
+      },
+      {
+        q: "Where is Prainha?",
+        a: "Estrada Matapoã, 2288 — Mosqueiro, Aracaju/SE, at the mouth of the Vaza Barris river. Just open it in Google Maps and it takes you to the door.",
+      },
+      {
+        q: "How do I see the menu and prices?",
+        a: "The full menu with up-to-date prices lives on our online menu — just tap “Online menu”.",
+      },
+    ],
+  },
   landmark: {
     kicker: "A Prainha icon",
     title: "Grauçá, the giant crab",

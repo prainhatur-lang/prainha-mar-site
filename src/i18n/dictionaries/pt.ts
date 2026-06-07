@@ -144,6 +144,37 @@ const pt = {
       { n: "3", title: "Curta o pôr do sol", text: "Chegue, relaxe e aproveite a melhor vista de Sergipe. 🌅" },
     ],
   },
+  faq: {
+    kicker: "Perguntas frequentes",
+    title: "Tudo que você precisa saber",
+    subtitle: "As dúvidas mais comuns de quem vem pela primeira vez.",
+    items: [
+      {
+        q: "Precisa reservar mesa?",
+        a: "Não é obrigatório, mas no fim de tarde a casa enche — reservar garante sua mesa com vista para o pôr do sol. Dá pra reservar em segundos aqui pelo site.",
+      },
+      {
+        q: "Qual é o horário de funcionamento?",
+        a: "Abrimos todos os dias, das 9h às 18h. A dica é chegar por volta das 16h para curtir o pôr do sol sem pressa.",
+      },
+      {
+        q: "Tem estacionamento?",
+        a: "Sim! Estacionamento coberto e gratuito para os clientes, logo na entrada.",
+      },
+      {
+        q: "É um bom lugar para ir com crianças?",
+        a: "Com certeza — é um ambiente família, à beira do rio. O parque aquático AquaArena está em preparativos e reabre em julho de 2026.",
+      },
+      {
+        q: "Onde fica a Prainha?",
+        a: "Estrada Matapoã, 2288 — Mosqueiro, Aracaju/SE, na foz do rio Vaza Barris. É só abrir no Google Maps que ele te leva até a porta.",
+      },
+      {
+        q: "Como vejo o cardápio e os preços?",
+        a: "O cardápio completo e com preços atualizados fica no nosso cardápio online — é só tocar em “Cardápio online”.",
+      },
+    ],
+  },
   landmark: {
     kicker: "Símbolo da Prainha",
     title: "Grauçá, o caranguejo gigante",

@@ -102,7 +102,7 @@ export function HomeHero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-32 md:px-8 md:pb-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-32 [text-shadow:0_1px_24px_rgba(7,25,28,0.35)] md:px-8 md:pb-24">
         <Reveal>
           <Kicker tone="amber">{dict.hero.kicker}</Kicker>
         </Reveal>

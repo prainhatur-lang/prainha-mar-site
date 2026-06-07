@@ -389,6 +389,62 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* ---------- FAQ ---------- */}
+      <section id="faq" className="scroll-mt-24 bg-shell">
+        <div className="mx-auto max-w-3xl px-5 py-24 md:px-8 md:py-32">
+          <div className="text-center">
+            <Reveal>
+              <Kicker>{t.faq.kicker}</Kicker>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl tracking-tight text-ink sm:text-5xl">
+                {t.faq.title}
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-4 text-pretty text-lg leading-relaxed text-muted">
+                {t.faq.subtitle}
+              </p>
+            </Reveal>
+          </div>
+
+          <RevealGroup className="mt-12 space-y-3">
+            {t.faq.items.map((item) => (
+              <RevealItem key={item.q}>
+                <details className="group rounded-2xl border border-ink/10 bg-cream/60 px-5 py-1 transition-colors duration-300 open:border-ember/30 open:bg-cream sm:px-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg text-ink [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ember/10 text-ember transition-transform duration-300 group-open:rotate-45"
+                      aria-hidden
+                    >
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <p className="pb-5 pr-10 text-sm leading-relaxed text-muted">{item.a}</p>
+                </details>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: t.faq.items.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.a },
+              })),
+            }),
+          }}
+        />
+      </section>
+
       {/* ---------- FINAL CTA ---------- */}
       <section className="grain relative overflow-hidden bg-ember text-shell">
         <div
