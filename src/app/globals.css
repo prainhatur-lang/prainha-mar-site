@@ -111,27 +111,36 @@ body {
 }
 
 /* ---------- Sunset intro (abertura: o sol desce e a tela escurece) ---------- */
+/* top = CENTRO do sol (translate -50%,-50%). A linha preta do horizonte
+   da foto fica ~68% → o sol toca, afunda atrás dela e some. */
 @keyframes intro-sun {
   0% {
-    top: 6%;
+    top: 12%;
     opacity: 1;
-    transform: translateX(-50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
-  60% {
-    top: 48%;
+  55% {
+    top: 46%;
     opacity: 1;
-    transform: translateX(-50%) scale(1.04);
+    transform: translate(-50%, -50%) scale(1.03);
   }
-  86% {
-    top: 62%;
-    opacity: 0.92;
-    transform: translateX(-50%) scale(0.96);
+  78% {
+    /* a base do disco encosta na linha d'água */
+    top: 60%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  92% {
+    /* metade do sol já afundou atrás da linha preta */
+    top: 67%;
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1);
   }
   100% {
-    /* afunda exatamente na linha d'água da foto (~68%) e some */
-    top: 69%;
+    /* sol totalmente abaixo do horizonte → some */
+    top: 74%;
     opacity: 0;
-    transform: translateX(-50%) scale(0.62);
+    transform: translate(-50%, -50%) scale(0.98);
   }
 }
 @keyframes intro-veil {
@@ -169,8 +178,8 @@ body {
   animation: intro-out 0.9s ease 2.9s forwards;
 }
 .intro-sun {
-  top: 8%;
-  animation: intro-sun 2.7s cubic-bezier(0.45, 0, 0.7, 0.4) forwards;
+  top: 12%;
+  animation: intro-sun 2.8s cubic-bezier(0.4, 0.02, 0.45, 1) forwards;
 }
 .intro-veil {
   animation: intro-veil 2.9s ease-in forwards;
