@@ -74,7 +74,7 @@ export function SiteNav({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         <div className="flex items-center gap-3">
           <Link
             href={altPath}
-            aria-label={`Switch to ${other === "en" ? "English" : "Português"}`}
+            aria-label={lang === "pt" ? "Mudar para o inglês" : "Switch to Portuguese"}
             className={`hidden rounded-full border px-3 py-1.5 text-xs font-medium uppercase tracking-widest transition-colors sm:inline-flex ${
               solid
                 ? "border-ink/15 text-cocoa hover:border-ink/40"
@@ -93,7 +93,13 @@ export function SiteNav({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
           <button
             onClick={() => setOpen((v) => !v)}
-            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={
+              open
+                ? lang === "pt" ? "Fechar menu" : "Close menu"
+                : lang === "pt" ? "Abrir menu" : "Open menu"
+            }
             className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden ${
               solid ? "text-ink hover:bg-ink/5" : "text-shell hover:bg-shell/10"
             }`}
@@ -117,6 +123,7 @@ export function SiteNav({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            id="mobile-menu"
             className="overflow-hidden border-t border-ink/10 bg-shell lg:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 py-4 text-lg text-ink">
