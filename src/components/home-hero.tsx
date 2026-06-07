@@ -33,7 +33,7 @@ export function HomeHero({ dict, lang }: { dict: Dictionary; lang: Locale }) {
       >
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/por-do-sol.png')" }}
+          style={{ backgroundImage: "url('/por-do-sol.jpg')" }}
         />
       </motion.div>
 
