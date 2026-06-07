@@ -113,24 +113,25 @@ body {
 /* ---------- Sunset intro (abertura: o sol desce e a tela escurece) ---------- */
 @keyframes intro-sun {
   0% {
-    top: 8%;
+    top: 6%;
     opacity: 1;
     transform: translateX(-50%) scale(1);
   }
-  58% {
-    top: 54%;
+  60% {
+    top: 48%;
     opacity: 1;
-    transform: translateX(-50%) scale(1.06);
+    transform: translateX(-50%) scale(1.04);
   }
-  80% {
-    top: 70%;
-    opacity: 0.95;
-    transform: translateX(-50%) scale(1.12);
+  86% {
+    top: 62%;
+    opacity: 0.92;
+    transform: translateX(-50%) scale(0.96);
   }
   100% {
-    top: 98%;
+    /* afunda exatamente na linha d'água da foto (~68%) e some */
+    top: 69%;
     opacity: 0;
-    transform: translateX(-50%) scale(1.22);
+    transform: translateX(-50%) scale(0.62);
   }
 }
 @keyframes intro-veil {

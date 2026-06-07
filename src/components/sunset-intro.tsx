@@ -31,38 +31,27 @@ export function SunsetIntro() {
 
   return (
     <div className="intro-root fixed inset-0 z-[120] overflow-hidden" aria-hidden>
-      {/* céu (entardecer) */}
+      {/* a foto real do pôr do sol (mesma do hero → emenda perfeita) */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/por-do-sol.jpg')" }}
+      />
+      {/* sol + brilho descendo até a linha d'água da foto (~68%) e sumindo */}
+      <div
+        className="intro-sun absolute left-1/2 h-[26vmin] w-[26vmin] rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle, #fff6df 0%, #ffe3a6 42%, #f6b860 74%, #ef9a48 100%)",
+          boxShadow:
+            "0 0 110px 48px rgba(248,196,108,0.55), 0 0 220px 90px rgba(231,135,58,0.32)",
+        }}
+      />
+      {/* leve escurecido no topo só pra assinatura ficar legível (estático) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg,#1b2a4a 0%,#3f5a7a 18%,#9d7a4e 44%,#c98a3f 58%,#e7873a 74%,#df5a35 88%,#9c3f1f 100%)",
-        }}
-      />
-      {/* sol + brilho, descendo (ANTES do horizonte → afunda atrás dele) */}
-      <div
-        className="intro-sun absolute left-1/2 h-[34vmin] w-[34vmin] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, #fff6df 0%, #ffe3a6 40%, #f6b860 72%, #ef9a48 100%)",
-          boxShadow:
-            "0 0 130px 55px rgba(248,196,108,0.6), 0 0 240px 100px rgba(231,135,58,0.35)",
-        }}
-      />
-      {/* faixa do rio/horizonte (o sol afunda aqui e some) */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[30%]"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(156,63,31,0) 0%, #9c4a2a 18%, #7a3a2c 46%, #133236 100%)",
-        }}
-      />
-      {/* véu que escurece a tela conforme o sol se põe */}
-      <div
-        className="intro-veil absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 95% at 50% 72%, rgba(7,25,28,0.15) 0%, #07191c 78%)",
+            "linear-gradient(180deg, rgba(7,25,28,0.5) 0%, rgba(7,25,28,0.1) 30%, transparent 55%)",
         }}
       />
       {/* assinatura */}
