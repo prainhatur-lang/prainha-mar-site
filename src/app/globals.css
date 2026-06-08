@@ -111,36 +111,25 @@ body {
 }
 
 /* ---------- Sunset intro (abertura: o sol desce e a tela escurece) ---------- */
-/* top = CENTRO do sol (translate -50%,-50%). A linha preta do horizonte
-   da foto fica ~68% → o sol toca, afunda atrás dela e some. */
-@keyframes intro-sun {
-  0% {
-    top: 12%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+/* Descida em UM trecho contínuo (sem paradinhas): anima só transform/
+   translateY (GPU). O centro vai de 10vh ao 76vh, afundando na linha
+   preta do horizonte (~68vh). A opacidade some numa animação separada
+   pra não interferir na suavidade da posição. */
+@keyframes intro-fall {
+  from {
+    transform: translate(-50%, -50%) translateY(10vh);
   }
-  55% {
-    top: 46%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.03);
+  to {
+    transform: translate(-50%, -50%) translateY(76vh);
   }
-  78% {
-    /* a base do disco encosta na linha d'água */
-    top: 60%;
+}
+@keyframes intro-fade {
+  0%,
+  74% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.02);
-  }
-  92% {
-    /* metade do sol já afundou atrás da linha preta */
-    top: 67%;
-    opacity: 0.85;
-    transform: translate(-50%, -50%) scale(1);
   }
   100% {
-    /* sol totalmente abaixo do horizonte → some */
-    top: 74%;
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.98);
   }
 }
 @keyframes intro-veil {
@@ -178,8 +167,10 @@ body {
   animation: intro-out 0.9s ease 2.9s forwards;
 }
 .intro-sun {
-  top: 12%;
-  animation: intro-sun 2.8s cubic-bezier(0.4, 0.02, 0.45, 1) forwards;
+  top: 0;
+  animation:
+    intro-fall 2.9s cubic-bezier(0.3, 0, 0.5, 1) forwards,
+    intro-fade 2.9s linear forwards;
 }
 .intro-veil {
   animation: intro-veil 2.9s ease-in forwards;
