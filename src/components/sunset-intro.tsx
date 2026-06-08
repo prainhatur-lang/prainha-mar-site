@@ -54,17 +54,14 @@ export function SunsetIntro() {
             "linear-gradient(180deg, rgba(7,25,28,0.5) 0%, rgba(7,25,28,0.1) 30%, transparent 55%)",
         }}
       />
-      {/* assinatura: logomarca da sereia + nome */}
-      <div className="intro-word absolute inset-0 flex flex-col items-center justify-center gap-5">
+      {/* assinatura: logomarca oficial */}
+      <div className="intro-word absolute inset-0 flex items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo-sereia.png"
-          alt="Prainha"
-          className="h-20 w-auto [filter:brightness(0)_invert(1)] sm:h-28"
+          src="/logo-prainha.png"
+          alt="Prainha Bar"
+          className="h-44 w-auto max-w-[82vw] [filter:brightness(0)_invert(1)] sm:h-56"
         />
-        <span className="font-display text-6xl tracking-tight text-shell sm:text-8xl">
-          Prainha<span className="text-amber">.</span>
-        </span>
       </div>
     </div>
   );
