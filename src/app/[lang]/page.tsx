@@ -6,6 +6,7 @@ import { Kicker, PhotoSlot } from "@/components/bits";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { HomeHero } from "@/components/home-hero";
 import { CountUp } from "@/components/count-up";
+import { GalleryLive } from "@/components/gallery-live";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -270,13 +271,30 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
 
           <Reveal delay={1}>
-            <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:grid-rows-2">
-              <PhotoSlot zoom src="/fotos/ig-loungers.jpg" alt={l === "pt" ? "Deck e espreguiçadeiras à beira do rio, com gente na água" : "Deck and loungers by the river"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-[3/4] rounded-2xl md:row-span-2 md:aspect-auto" label={l === "pt" ? "À beira do rio" : "Riverside"} />
-              <PhotoSlot zoom src="/fotos/ig-coracao.jpg" alt={l === "pt" ? "Coração de madeira na areia da Prainha" : "Wooden heart on the sand"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
-              <PhotoSlot zoom src="/fotos/ig-petisco.jpg" alt={l === "pt" ? "Petisco crocante da Prainha" : "Crispy snack at Prainha"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" label={l === "pt" ? "Da cozinha" : "From the kitchen"} />
-              <PhotoSlot zoom src="/fotos/ig-praia.jpg" alt={l === "pt" ? "Praia e parque aquático da Prainha" : "Prainha beach and water park"} sizes="(max-width: 768px) 100vw, 50vw" className="aspect-square rounded-2xl md:col-span-2 md:aspect-auto" label={l === "pt" ? "Pé na areia" : "Toes in the sand"} />
-              <PhotoSlot zoom src="/fotos/ig-letreiro.jpg" alt={l === "pt" ? "Letreiro PRAINHA na areia" : "PRAINHA sign on the sand"} sizes="(max-width: 768px) 50vw, 25vw" className="aspect-square rounded-2xl" />
-            </div>
+            <GalleryLive
+              slots={[
+                { className: "aspect-[3/4] rounded-2xl md:row-span-2 md:aspect-auto", sizes: "(max-width: 768px) 50vw, 25vw" },
+                { className: "aspect-square rounded-2xl", sizes: "(max-width: 768px) 50vw, 25vw" },
+                { className: "aspect-square rounded-2xl", sizes: "(max-width: 768px) 50vw, 25vw" },
+                { className: "aspect-square rounded-2xl md:col-span-2 md:aspect-auto", sizes: "(max-width: 768px) 100vw, 50vw" },
+                { className: "aspect-square rounded-2xl", sizes: "(max-width: 768px) 50vw, 25vw" },
+              ]}
+              photos={[
+                { src: "/fotos/ig/sunset.jpg", alt: l === "pt" ? "Pôr do sol no rio Vaza Barris" : "Sunset over the Vaza Barris river", label: l === "pt" ? "Pôr do sol" : "Sunset" },
+                { src: "/fotos/ig/loungers.jpg", alt: l === "pt" ? "Espreguiçadeiras no deck à beira do rio" : "Loungers on the riverside deck", label: l === "pt" ? "À beira do rio" : "Riverside" },
+                { src: "/fotos/ig/heart-frame.jpg", alt: l === "pt" ? "Coração de madeira na praia" : "Wooden heart frame on the beach" },
+                { src: "/fotos/ig/aerial.jpg", alt: l === "pt" ? "Vista aérea do deck e da praia" : "Aerial view of the deck and beach", label: l === "pt" ? "Vista aérea" : "Aerial" },
+                { src: "/fotos/ig/moqueca.jpg", alt: l === "pt" ? "Prato de frutos do mar" : "Seafood dish", label: l === "pt" ? "Da cozinha" : "From the kitchen" },
+                { src: "/fotos/ig/deck.jpg", alt: l === "pt" ? "Mesas e guarda-sóis à beira d'água" : "Tables and umbrellas by the water" },
+                { src: "/fotos/ig/drink-view.jpg", alt: l === "pt" ? "Drink na mesa com vista pro rio" : "Drink with a river view", label: "Drinks" },
+                { src: "/fotos/ig/heart-sand.jpg", alt: l === "pt" ? "Coração na areia ao entardecer" : "Heart on the sand at dusk", label: l === "pt" ? "Pé na areia" : "On the sand" },
+                { src: "/fotos/ig/umbrellas.jpg", alt: l === "pt" ? "Guarda-sóis e mesas na praia" : "Umbrellas and tables on the beach" },
+                { src: "/fotos/ig/sashimi.jpg", alt: l === "pt" ? "Entrada fresca da cozinha" : "Fresh starter from the kitchen" },
+                { src: "/fotos/ig/drink-kiwi.jpg", alt: l === "pt" ? "Drink de kiwi à beira do rio" : "Kiwi drink by the river" },
+                { src: "/fotos/ig/letreiro.jpg", alt: l === "pt" ? "Letreiro Prainha Bar" : "Prainha Bar sign" },
+                { src: "/fotos/ig/river.jpg", alt: l === "pt" ? "O rio Vaza Barris na foz" : "The Vaza Barris river" },
+              ]}
+            />
           </Reveal>
         </div>
       </section>
