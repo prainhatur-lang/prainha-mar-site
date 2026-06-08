@@ -87,23 +87,23 @@ const pt = {
     body: "Nossa cozinha celebra o frescor do litoral sergipano. Pratos para dividir, frutos do mar que são a cara da casa e drinks que combinam com a hora dourada.",
     dishes: [
       {
-        name: "Camarão crocante",
-        desc: "Camarões empanados na crocância perfeita com molho especial levemente picante.",
-        tag: "Mais pedido",
+        name: "Camarão Paris",
+        desc: "Especialidade da casa, cremoso e marcante.",
+        tag: "Especialidade",
       },
       {
-        name: "Moqueca da Prainha",
-        desc: "Peixe e frutos do mar no leite de coco e dendê, servida borbulhando com arroz e pirão.",
+        name: "Moqueca de camarão",
+        desc: "No leite de coco e dendê, servida borbulhando — serve 1 ou 2 pessoas.",
         tag: "Da casa",
       },
       {
-        name: "Filé ao molho",
-        desc: "Filé macio em molho cremoso, acompanhado da nossa farofa e legumes salteados.",
-        tag: "Clássico",
+        name: "Picanha Angus",
+        desc: "Picanha Angus na brasa, no ponto que você pedir.",
+        tag: "Na parrilla",
       },
       {
-        name: "Drinks da hora dourada",
-        desc: "Caipirinhas, autorais e clássicos gelados para brindar o pôr do sol.",
+        name: "Prainha Sunset",
+        desc: "Nosso drink assinatura, feito pra brindar o pôr do sol.",
         tag: "Para brindar",
       },
     ],

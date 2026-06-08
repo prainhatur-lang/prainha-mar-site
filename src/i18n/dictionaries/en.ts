@@ -89,23 +89,23 @@ const en: Dictionary = {
     body: "Our kitchen celebrates the freshness of the Sergipe coast. Plates to share, seafood that defines the house and drinks made for the golden hour.",
     dishes: [
       {
-        name: "Crispy shrimp",
-        desc: "Shrimp breaded to the perfect crunch with a special, lightly spicy sauce.",
-        tag: "Most ordered",
+        name: "Camarão Paris",
+        desc: "House specialty — creamy and bold shrimp.",
+        tag: "Specialty",
       },
       {
-        name: "Prainha moqueca",
-        desc: "Fish and seafood in coconut milk and dendê oil, served bubbling with rice and pirão.",
+        name: "Shrimp moqueca",
+        desc: "In coconut milk and dendê, served bubbling — serves 1 or 2.",
         tag: "House special",
       },
       {
-        name: "Filet in sauce",
-        desc: "Tender filet in a creamy sauce, served with our farofa and sautéed vegetables.",
-        tag: "Classic",
+        name: "Angus picanha",
+        desc: "Angus picanha over the coals, cooked your way.",
+        tag: "From the grill",
       },
       {
-        name: "Golden hour drinks",
-        desc: "Caipirinhas, signature cocktails and ice-cold classics to toast the sunset.",
+        name: "Prainha Sunset",
+        desc: "Our signature drink, made to toast the sunset.",
         tag: "Cheers",
       },
     ],
