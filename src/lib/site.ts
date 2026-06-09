@@ -29,7 +29,7 @@ export function whatsappLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-const pages = ["", "cardapio", "aquaarena", "reservas", "contato"] as const;
+const pages = ["", "cardapio", "aquaarena", "reservas", "contato", "privacidade"] as const;
 export type PageSlug = (typeof pages)[number];
 
 export function path(lang: Locale, slug: PageSlug = "") {
