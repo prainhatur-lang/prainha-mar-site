@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { i18n } from "@/i18n/config";
 
 const BASE = "https://www.prainhabar.com";
-const SLUGS = ["", "cardapio", "aquaarena", "contato"] as const;
+const SLUGS = ["", "cardapio", "aquaarena", "contato", "privacidade", "termos"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

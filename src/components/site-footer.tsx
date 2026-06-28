@@ -90,6 +90,9 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <Link href={path(lang, "privacidade")} className="transition-colors hover:text-shell/80">
               {lang === "pt" ? "Política de Privacidade" : "Privacy Policy"}
             </Link>
+            <Link href={path(lang, "termos")} className="transition-colors hover:text-shell/80">
+              {lang === "pt" ? "Termos de Uso" : "Terms of Use"}
+            </Link>
             <span className="hidden md:inline">{dict.footer.madeWith}</span>
           </div>
         </div>
