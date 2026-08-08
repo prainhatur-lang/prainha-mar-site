@@ -85,7 +85,15 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
       <div className="relative border-t border-shell/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-shell/45 md:flex-row md:items-center md:justify-between md:px-8">
-          <p>© {new Date().getFullYear()} Prainha Bar. {dict.footer.rights}</p>
+          {/* Identificação legal do estabelecimento — exigência da adquirente
+              (prevenção): o site deve exibir razão social, CNPJ, endereço e
+              telefone que liguem o e-commerce ao EC. */}
+          <p>
+            © {new Date().getFullYear()} Prainha Bar. {dict.footer.rights}
+            <span className="block md:mt-0.5">
+              PRAINHA TURISMO LTDA · CNPJ 33.159.574/0001-66 · {site.address} · Tel. {site.phoneDisplay}
+            </span>
+          </p>
           <div className="flex items-center gap-4">
             <Link href={path(lang, "privacidade")} className="transition-colors hover:text-shell/80">
               {lang === "pt" ? "Política de Privacidade" : "Privacy Policy"}
