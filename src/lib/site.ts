@@ -7,7 +7,9 @@ import type { Locale } from "@/i18n/config";
 export const site = {
   phoneDisplay: "(79) 99600-7289",
   phoneE164: "+5579996007289",
-  whatsapp: "5579996007289",
+  /** WhatsApp de atendimento (Nina) — só chat; ligação continua no phoneE164. */
+  whatsappDisplay: "(79) 99674-9949",
+  whatsapp: "5579996749949",
   email: "prainha@prainhabar.com",
   address: "Estr. Matapoã, 2288 — Matapoã (Parque Santo Antonio), Aracaju · SE",
   mapsUrl:

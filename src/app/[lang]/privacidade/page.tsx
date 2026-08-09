@@ -69,7 +69,7 @@ const COPY = {
       {
         h: "9. Contato",
         p: [
-          `Dúvidas ou solicitações sobre seus dados: e-mail ${site.email} · WhatsApp ${site.phoneDisplay ?? "(79) 99600-7289"}.`,
+          `Dúvidas ou solicitações sobre seus dados: e-mail ${site.email} · WhatsApp ${site.whatsappDisplay}.`,
         ],
       },
       {
@@ -143,7 +143,7 @@ const COPY = {
       {
         h: "9. Contact",
         p: [
-          `Questions or requests about your data: e-mail ${site.email} · WhatsApp ${site.phoneDisplay ?? "+55 (79) 99600-7289"}.`,
+          `Questions or requests about your data: e-mail ${site.email} · WhatsApp ${site.whatsappDisplay}.`,
         ],
       },
       {
