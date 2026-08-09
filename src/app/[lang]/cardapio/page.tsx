@@ -6,6 +6,7 @@ import { path, site } from "@/lib/site";
 import { Button, Arrow } from "@/components/button";
 import { PageHero } from "@/components/page-hero";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
+import { PhotoSlot } from "@/components/bits";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/cardapio">): Promise<Metadata> {
   const { lang } = await params;
@@ -26,6 +27,48 @@ export default async function MenuPage({ params }: PageProps<"/[lang]/cardapio">
           {t.common.menuOnline} <Arrow />
         </Button>
       </PageHero>
+
+      {/* Mosaico de pratos — fotos reais da casa */}
+      <section className="bg-shell">
+        <div className="mx-auto max-w-5xl px-5 pt-14 md:px-8 md:pt-20">
+          <Reveal>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              <PhotoSlot
+                zoom
+                src="/fotos/ig/moqueca.jpg"
+                alt={l === "pt" ? "Moqueca de frutos do mar da Prainha" : "Prainha seafood moqueca"}
+                label={l === "pt" ? "Moquecas" : "Moquecas"}
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="aspect-square rounded-2xl"
+              />
+              <PhotoSlot
+                zoom
+                src="/fotos/ig/sashimi.jpg"
+                alt={l === "pt" ? "Entrada fresca da cozinha" : "Fresh starter from the kitchen"}
+                label={l === "pt" ? "Frescor do mar" : "From the sea"}
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="mt-6 aspect-square rounded-2xl md:mt-10"
+              />
+              <PhotoSlot
+                zoom
+                src="/fotos/food.jpg"
+                alt={l === "pt" ? "Petiscos da Prainha" : "Prainha snacks"}
+                label={l === "pt" ? "Petiscos" : "Snacks"}
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="aspect-square rounded-2xl md:-mt-6"
+              />
+              <PhotoSlot
+                zoom
+                src="/fotos/ig/drink-kiwi.jpg"
+                alt={l === "pt" ? "Drink autoral à beira do rio" : "Signature drink by the river"}
+                label="Drinks"
+                sizes="(max-width: 768px) 45vw, 22vw"
+                className="mt-6 aspect-square rounded-2xl md:mt-4"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <section className="bg-shell">
         <div className="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-28">
