@@ -10,21 +10,18 @@ export const site = {
   /** WhatsApp de atendimento (Nina) — só chat; ligação continua no phoneE164. */
   whatsappDisplay: "(79) 99674-9949",
   whatsapp: "5579996749949",
-  email: "prainha@prainhabar.com",
-  address: "Estr. Matapoã, 2288 — Matapoã (Parque Santo Antonio), Aracaju · SE",
+  email: "mar@prainhabar.com",
+  address: "Aracaju · SE",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Matapoa+Aracaju",
+    "https://www.google.com/maps/search/?api=1&query=Prainha+Mar+Aracaju",
   mapsEmbed:
-    "https://www.google.com/maps?q=Prainha+Bar+Matapoa+Aracaju&output=embed",
-  reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Prainha+Bar+Aracaju",
-  instagram: "https://www.instagram.com/prainha.se/",
-  facebook: "https://www.facebook.com/prainha.se",
-  // Cardápio online oficial (Menudino) — sempre atualizado, com preços e pedido.
-  menuOnlineUrl: "https://prainha.menudino.com.br",
-  aquaArenaUrl: "https://www.prainhabar.com/",
-  // Página pública de reserva do cliente (concilia) — escolhe área/data/hora/pessoas.
-  reservationUrl: "https://reservas.prainhabar.com",
-  // Tabuara (caso vire site multi-filial): /reservar/6dd10ed01259fc44d1e0c67d1d29bf986ccb22e8a527d0419cc6a4c35a6e534e
+    "https://www.google.com/maps?q=Prainha+Mar+Aracaju&output=embed",
+  reviewsUrl: "https://www.google.com/maps/search/?api=1&query=Prainha+Mar+Aracaju",
+  instagram: "https://www.instagram.com/prainhase/",
+  facebook: "https://www.facebook.com/prainhase",
+  menuOnlineUrl: "https://mar.menudino.com.br",
+  aquaArenaUrl: "https://www.prainhamar.com.br/",
+  reservationUrl: "https://app.prainhabar.com/reservar/e899dae2-38bf-4f3f-9149-7effd059fab8",
 } as const;
 
 export function whatsappLink(message: string) {
